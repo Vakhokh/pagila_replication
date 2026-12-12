@@ -20,6 +20,8 @@ x-airflow-common:
     AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: 'true'
     _PIP_ADDITIONAL_REQUIREMENTS: apache-airflow-providers-snowflake apache-airflow-providers-postgres apache-airflow-providers-common-sql apache-airflow-providers-airbyte
     AIRFLOW_CONFIG: '/opt/airflow/config/airflow.cfg'
+    AIRFLOW_CONN_POSTGRES_PAGILA: postgresql://${PAGILA_DB_USER:-postgres}:${PAGILA_DB_PASSWORD:-pagila_password}@pagila-db:5432/${PAGILA_DB_NAME:-pagila}
+    AIRFLOW_CONN_POSTGRES_SAKILA: postgresql://${SAKILA_DB_USER:-postgres}:${SAKILA_DB_PASSWORD:-sakila_password}@sakila-db:5432/${SAKILA_DB_NAME:-sakila}
   volumes:
    - ./airflow/dags:/opt/airflow/dags
    - ./airflow/logs:/opt/airflow/logs
@@ -275,9 +277,9 @@ services:
   pagila-db:
     image: postgres:16
     environment:
-      POSTGRES_USER: pagila_user
-      POSTGRES_PASSWORD: pagila_password
-      POSTGRES_DB: pagila
+      POSTGRES_USER: ${PAGILA_DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${PAGILA_DB_PASSWORD:-pagila_password}
+      POSTGRES_DB: ${PAGILA_DB_NAME:-pagila}
     ports:
       - "5433:5432" 
     restart: always
@@ -285,9 +287,9 @@ services:
   sakila-db:
     image: postgres:16
     environment:
-      POSTGRES_USER: sakila_user
-      POSTGRES_PASSWORD: sakila_password
-      POSTGRES_DB: sakila
+      POSTGRES_USER: ${SAKILA_DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${SAKILA_DB_PASSWORD:-sakila_password}
+      POSTGRES_DB: ${SAKILA_DB_NAME:-sakila}
     ports:
       - "5434:5432"
     restart: always
